@@ -19,4 +19,6 @@
 
 **Session** is a group of Workouts, it also contains the other metadata such as the date and location of the workouts
 
+### Diagram (MongoDB Schema)
 
+Todo
