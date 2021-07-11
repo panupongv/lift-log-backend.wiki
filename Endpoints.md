@@ -1,4 +1,4 @@
-### Exercise
+### [Exercises](https://github.com/panupongv/lift-log-backend/wiki/Exercise-Endpoints)
 
 * Get Exercises
 * Create Exercise
