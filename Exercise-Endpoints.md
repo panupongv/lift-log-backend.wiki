@@ -78,7 +78,7 @@
 
 **Update Exercise**
 ----
-  Updates and returns 
+  Updates the exercise with a new name and returns it 
 
 * **URL**
 
@@ -120,7 +120,7 @@
 
 **Show User**
 ----
-  Returns json data about a single user.
+  Deletes the specified exercise and returns it for confirmation
 
 * **URL**
 
@@ -132,9 +132,9 @@
   
 *  **URL Params**
 
-   **Required:**
+  **Required:**
  
-   `id=[integer]`
+  `exerciseId=string`
 
 * **Data Params**
 
@@ -155,16 +155,3 @@
   * **Code:** 401 UNAUTHORIZED <br />
     **Content:** `{ error : "You are unauthorized to make this request." }`
 
-* **Sample Call:**
-
-  ```javascript
-    $.ajax({
-      url: "/users/1",
-      dataType: "json",
-      type : "GET",
-      success : function(r) {
-        console.log(r);
-      }
-    });
-  ```
-{"mode":"full","isActive":false}
