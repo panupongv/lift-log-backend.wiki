@@ -4,13 +4,13 @@
 
 * **URL**
 
-  /users/exercises
+  /exercises
 
 * **Method:**
 
   `GET`
   
-*  **URL Params**
+* **URL Params**
 
   None
 
@@ -36,13 +36,13 @@
 \
 &nbsp;
 
-**Show User**
+**Create Exercise**
 ----
   Returns json data about a single user.
 
 * **URL**
 
-  /users/:id
+  /
 
 * **Method:**
 
@@ -96,26 +96,26 @@
 
 * **URL**
 
-  /users/:id
+  /exercises
 
 * **Method:**
 
-  `GET`
+  `POST`
   
 *  **URL Params**
 
-   **Required:**
- 
-   `id=[integer]`
+  None
 
 * **Data Params**
 
-  None
+  **Required:**
+ 
+  `name=string`
 
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ id : 12, name : "Michael Bloom" }`
+    **Content:** `{ id : 4, name : "Pull ups" }`
  
 * **Error Response:**
 
@@ -126,20 +126,6 @@
 
   * **Code:** 401 UNAUTHORIZED <br />
     **Content:** `{ error : "You are unauthorized to make this request." }`
-
-* **Sample Call:**
-
-  ```javascript
-    $.ajax({
-      url: "/users/1",
-      dataType: "json",
-      type : "GET",
-      success : function(r) {
-        console.log(r);
-      }
-    });
-  ```
-{"mode":"full","isActive":false}
 
 \
 &nbsp;
