@@ -15,7 +15,7 @@
 
 ### Workout
 
-* Get Workouts By Session ID
+* Get Workouts By Session
 * Create Workout
 * Update Workout
 * Delete Workout
