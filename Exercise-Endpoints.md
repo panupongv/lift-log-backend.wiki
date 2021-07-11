@@ -38,7 +38,7 @@
 
 **Create Exercise**
 ----
-  Returns json data about a single user.
+  Creates and returns a new exercise with the specified name
 
 * **URL**
 
@@ -46,17 +46,17 @@
 
 * **Method:**
 
-  `GET`
+  `POST`
   
 *  **URL Params**
 
-   **Required:**
- 
-   `id=[integer]`
+  None
 
 * **Data Params**
 
-  None
+  **Required:**
+ 
+  `name=string`
 
 * **Success Response:**
 
@@ -73,26 +73,12 @@
   * **Code:** 401 UNAUTHORIZED <br />
     **Content:** `{ error : "You are unauthorized to make this request." }`
 
-* **Sample Call:**
-
-  ```javascript
-    $.ajax({
-      url: "/users/1",
-      dataType: "json",
-      type : "GET",
-      success : function(r) {
-        console.log(r);
-      }
-    });
-  ```
-{"mode":"full","isActive":false}
-
 \
 &nbsp;
 
-**Show User**
+**Update Exercise**
 ----
-  Returns json data about a single user.
+  Updates and returns 
 
 * **URL**
 
@@ -100,11 +86,13 @@
 
 * **Method:**
 
-  `POST`
+  `PUT`
   
 *  **URL Params**
 
-  None
+  **Required:**
+ 
+  `exerciseId=string`
 
 * **Data Params**
 
