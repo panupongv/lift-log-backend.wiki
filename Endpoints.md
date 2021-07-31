@@ -1,3 +1,8 @@
+### Authentication
+
+* Signup
+* Login
+
 ### [Exercises](https://github.com/panupongv/lift-log-backend/wiki/Exercise-Endpoints)
 
 * Get Exercises
