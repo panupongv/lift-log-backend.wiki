@@ -1,3 +1,4 @@
+
 **Get Exercises**
 ----
   Returns the list of exercises belong to the user
@@ -12,7 +13,7 @@
   
 * **URL Params**
 
-  None
+  `username=string`
 
 * **Data Params**
 
@@ -21,25 +22,28 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ 
-                    message : "Get Exercises: Success",
-                    exercises : [{id: 1, name: "Bench Press"}, {id: 2, name: "Rows"}, {id: 3, name: "Deadlift"}] 
-}`
+    **Content:** `{ message : "Get Exercises: Success", `
+   ` exercises : [{ _id: 1, name: "Bench Press" }, { _id: 2, name: "Rows" }] }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error : "Get Exercises: User {username} not found" }`
+    **Content:** `{ message : "Get Exercises: User {username} not found" }`
+
+  OR
+
+  * **Code:** 401 UNAUTHORIZED <br />
+    **Content:** `{ message : "Access denied: {info}" }`
+
 \
 &nbsp;
-
 **Create Exercise**
 ----
-  Creates and returns a new exercise with the specified name
+  Creates a new exercise with the specified name and returns it
 
 * **URL**
 
-  /
+  /api/:username/exercises
 
 * **Method:**
 
@@ -47,28 +51,30 @@
   
 *  **URL Params**
 
-  None
+  `username=string`
 
 * **Data Params**
 
   **Required:**
  
-  `name=string`
+  `exerciseName=string`
 
 * **Success Response:**
 
-  * **Code:** 200 <br />
-    **Content:** `{ id : 12, name : "Michael Bloom" }`
+  * **Code:** 201 <br />
+    **Content:** `{ message: 'Create Exercise: Success.',`
+                       ` createdExercise: { _id: 1, name: "Squat"},`
+                     `   exercises: [{ _id: 1, name: "Squat"}] }`
  
 * **Error Response:**
 
-  * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error : "User doesn't exist" }`
+  * **Code:** 400 BAD REQUEST <br />
+    **Content:** `{ message : "Create Exercise: {cause}" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error : "You are unauthorized to make this request." }`
+    **Content:** `{ message : "Access denied: {info}" }`
 
 \
 &nbsp;
@@ -79,7 +85,7 @@
 
 * **URL**
 
-  /exercises
+  /api/:username/exercises/:exerciseId
 
 * **Method:**
 
@@ -88,40 +94,44 @@
 *  **URL Params**
 
   **Required:**
- 
+
+  `username=string` 
   `exerciseId=string`
 
 * **Data Params**
 
   **Required:**
  
-  `name=string`
+  `exerciseName=string`
 
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ id : 4, name : "Pull ups" }`
+    **Content:** `{ message: "Update Exercise: Success.",` 
+		`originalExercise: { _id : 4, name : "Rows" }, `
+    `updatedExercise: { _id : 4, name : "Pull ups" }, `
+   ` exercises: [ { _id : 4, name : "Pull ups" }, { _id : 5, name : "Chin ups" }] }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error : "User doesn't exist" }`
+    **Content:** `{ message : "Update Exercise: {cause}" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error : "You are unauthorized to make this request." }`
+    **Content:** `{ message : "Access denied: {info}" }`
 
 \
 &nbsp;
 
-**Show User**
+**Delete Exercise**
 ----
   Deletes the specified exercise and returns it for confirmation
 
 * **URL**
 
-  /users/:id
+  /api/:username/exercises/:exerciseId
 
 * **Method:**
 
@@ -131,6 +141,7 @@
 
   **Required:**
  
+  `username=string` 
   `exerciseId=string`
 
 * **Data Params**
@@ -140,15 +151,17 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ id : 12, name : "Michael Bloom" }`
+    **Content:** `{ message: "Delete Exercise: Success." }`
+    `{ deletedExercise: { _id: 6, name: "Pull ups" } }`
+    `{ exercises: [{ _id: 1, name: "Bench Press" }, { _id: 2, name: "Deadlift" }] }`
  
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
-    **Content:** `{ error : "User doesn't exist" }`
+    **Content:** `{ message : "Delete Exercise: {cause}" }`
 
   OR
 
   * **Code:** 401 UNAUTHORIZED <br />
-    **Content:** `{ error : "You are unauthorized to make this request." }`
+    **Content:** `{ message : "Access Denied: {info}" }`
 
