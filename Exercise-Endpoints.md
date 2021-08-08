@@ -14,7 +14,7 @@
   
 * **URL Params**
 
-  `username=string`
+  None
 
 * **Data Params**
 
@@ -58,7 +58,7 @@
   
 *  **URL Params**
 
-  `username=string`
+  None
 
 * **Data Params**
 
@@ -107,10 +107,7 @@
   
 *  **URL Params**
 
-  **Required:**
-
-  `username=string` 
-  `exerciseId=string`
+  None
 
 * **Data Params**
 
@@ -156,14 +153,11 @@
 
 * **Method:**
 
-  `GET`
+  `DELETE`
   
 *  **URL Params**
 
-  **Required:**
- 
-  `username=string` 
-  `exerciseId=string`
+  None
 
 * **Data Params**
 
