@@ -1,4 +1,5 @@
 
+
 **Get Exercises**
 ----
   Returns the list of exercises belong to the user
@@ -22,8 +23,14 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ message : "Get Exercises: Success", `
-   ` exercises : [{ _id: 1, name: "Bench Press" }, { _id: 2, name: "Rows" }] }`
+    **Content:** `{`
+
+       `message : "Get Exercises: Success", `
+                 
+       `exercises : [{ _id: 1, name: "Bench Press" }, { _id: 2, name: "Rows" }]`
+
+       `}` 
+
  
 * **Error Response:**
 
@@ -62,9 +69,16 @@
 * **Success Response:**
 
   * **Code:** 201 <br />
-    **Content:** `{ message: 'Create Exercise: Success.',`
-                       ` createdExercise: { _id: 1, name: "Squat"},`
-                     `   exercises: [{ _id: 1, name: "Squat"}] }`
+    **Content:** `{` 
+
+       `message: 'Create Exercise: Success.',`
+                       
+       `createdExercise: { _id: 1, name: "Squat"},`
+
+       `exercises: [{ _id: 1, name: "Squat"}] `
+
+       `}` 
+
  
 * **Error Response:**
 
@@ -107,11 +121,18 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ message: "Update Exercise: Success.",` 
-		`originalExercise: { _id : 4, name : "Rows" }, `
-    `updatedExercise: { _id : 4, name : "Pull ups" }, `
-   ` exercises: [ { _id : 4, name : "Pull ups" }, { _id : 5, name : "Chin ups" }] }`
- 
+    **Content:** `{`
+
+     `message: "Update Exercise: Success.",` 
+
+	`originalExercise: { _id : 4, name : "Rows" }, `
+
+       `updatedExercise: { _id : 4, name : "Pull ups" }, `
+
+       `exercises: [ { _id : 4, name : "Pull ups" }, { _id : 5, name : "Chin ups" }]`
+
+       `}`
+
 * **Error Response:**
 
   * **Code:** 404 NOT FOUND <br />
@@ -151,9 +172,15 @@
 * **Success Response:**
 
   * **Code:** 200 <br />
-    **Content:** `{ message: "Delete Exercise: Success." }`
-    `{ deletedExercise: { _id: 6, name: "Pull ups" } }`
-    `{ exercises: [{ _id: 1, name: "Bench Press" }, { _id: 2, name: "Deadlift" }] }`
+    **Content:** `{`
+    
+     `message: "Delete Exercise: Success." }`
+     
+    `deletedExercise: { _id: 6, name: "Pull ups" } }`
+    
+    `exercises: [{ _id: 1, name: "Bench Press" }, { _id: 2, name: "Deadlift" }] `
+    
+    `}`
  
 * **Error Response:**
 
